@@ -1,0 +1,31 @@
+name: CN001 Windows build
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v7
+      - name: Apply the CN001 patch
+        run: git apply --ignore-whitespace soomfon-cn001.patch
+      - run: node src/scripts/sync-version.mjs
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build hidapi.dll
+        run: |
+          git clone --depth 1 --branch hidapi-0.15.0 https://github.com/libusb/hidapi C:\hidapi-src
+          cmake -B C:\hidapi-build -S C:\hidapi-src
+          cmake --build C:\hidapi-build --config Release
+          $dll = Get-ChildItem -Path C:\hidapi-build -Filter hidapi.dll -Recurse | Select-Object -First 1
+          New-Item -ItemType Directory -Force -Path vendor/hidapi | Out-Null
+          Copy-Item $dll.FullName vendor/hidapi/hidapi.dll
+          echo "HIDAPI_LIB=${{ github.workspace }}\vendor\hidapi\hidapi.dll" >> $env:GITHUB_ENV
+      - uses: jdx/mise-action@v5
+      - run: mise run tjs-setup
+      - run: mise run compile
+      - run: node src/scripts/package.mjs
+      - uses: actions/upload-artifact@v7
+        with:
+          name: deckbridge-cn001-windows
+          path: dist/*.zip
