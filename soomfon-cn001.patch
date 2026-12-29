@@ -298,7 +298,7 @@ index 7d3ea85..cd43c08 100644
        "summary": "The Mirabox 293V3 protocol behind VID 0x0300, with hardware-confirmed 95×95 key images and AKP153E-specific input/image mapping.",
 diff --git a/src/ts/src/devices/rebadge/soomfon-cn001.ts b/src/ts/src/devices/rebadge/soomfon-cn001.ts
 new file mode 100644
-index 0000000..0172ec3
+index 0000000..c86a4e5
 --- /dev/null
 +++ b/src/ts/src/devices/rebadge/soomfon-cn001.ts
 @@ -0,0 +1,31 @@
@@ -311,7 +311,7 @@ index 0000000..0172ec3
 +/** Side strip: three display-only zones. Size from opendeck-akp153, rotation from MSD-ONE rev. 2. */
 +const SIDE_IMAGE: DeviceImageSpec = {
 +  ...AJAZZ_AKP153E_REV2_MODEL.image,
-+  width: 82,
++  width: 115, // experiment: runs vertically on the strip, to close the gaps
 +  height: 82,
 +  rotate: 270,
 +};
