@@ -298,7 +298,7 @@ index 7d3ea85..cd43c08 100644
        "summary": "The Mirabox 293V3 protocol behind VID 0x0300, with hardware-confirmed 95×95 key images and AKP153E-specific input/image mapping.",
 diff --git a/src/ts/src/devices/rebadge/soomfon-cn001.ts b/src/ts/src/devices/rebadge/soomfon-cn001.ts
 new file mode 100644
-index 0000000..a105440
+index 0000000..c86a4e5
 --- /dev/null
 +++ b/src/ts/src/devices/rebadge/soomfon-cn001.ts
 @@ -0,0 +1,31 @@
@@ -311,7 +311,7 @@ index 0000000..a105440
 +/** Side strip: three display-only zones. Size from opendeck-akp153, rotation from MSD-ONE rev. 2. */
 +const SIDE_IMAGE: DeviceImageSpec = {
 +  ...AJAZZ_AKP153E_REV2_MODEL.image,
-+  width: 160, // experiment: runs vertically on the strip, to close the gaps
++  width: 115, // experiment: runs vertically on the strip, to close the gaps
 +  height: 82,
 +  rotate: 270,
 +};
@@ -324,7 +324,7 @@ index 0000000..a105440
 +  usbVendorId: 0x1500,
 +  usbProductIds: [0x3003],
 +  widgetDisplays: [
-+    { wireId: 16, label: 'Top', image: { ...SIDE_IMAGE, width: 200 }, standalone: true },
++    { wireId: 16, label: 'Top', image: SIDE_IMAGE, standalone: true },
 +    { wireId: 17, label: 'Middle', image: SIDE_IMAGE, standalone: true },
 +    { wireId: 18, label: 'Bottom', image: SIDE_IMAGE, standalone: true },
 +  ],
@@ -353,3 +353,22 @@ index fb44c63..d0d556a 100644
  ];
  
  /** Fallback model used when nothing is connected / before a real device is probed. */
+diff --git a/src/ts/src/main/extra-keys.ts b/src/ts/src/main/extra-keys.ts
+index cb71448..2d5cbed 100644
+--- a/src/ts/src/main/extra-keys.ts
++++ b/src/ts/src/main/extra-keys.ts
+@@ -346,9 +346,13 @@ export class ExtraKeyWidgets {
+   private composeFor(
+     lines: readonly WidgetLine[],
+     style: ExtraKeyTextStyle,
+-    { width, height }: DeviceImageSpec,
++    spec: DeviceImageSpec,
+     inverted = false,
+   ): { layout: WidgetLayout; bmp: Uint8Array } {
++    // A quarter turn swaps the axes: draw a non-square zone swapped so text is not stretched.
++    const turned = spec.rotate === 90 || spec.rotate === 270;
++    const width = turned ? spec.height : spec.width;
++    const height = turned ? spec.width : spec.height;
+     const shift = this.shift;
+     const layout = shift
+       ? shiftLayout(layoutWidget(lines, width - 2, height - 2, style), 1 + shift[0], 1 + shift[1])
