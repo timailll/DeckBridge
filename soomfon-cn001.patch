@@ -298,7 +298,7 @@ index 7d3ea85..cd43c08 100644
        "summary": "The Mirabox 293V3 protocol behind VID 0x0300, with hardware-confirmed 95×95 key images and AKP153E-specific input/image mapping.",
 diff --git a/src/ts/src/devices/rebadge/soomfon-cn001.ts b/src/ts/src/devices/rebadge/soomfon-cn001.ts
 new file mode 100644
-index 0000000..9863a1f
+index 0000000..a105440
 --- /dev/null
 +++ b/src/ts/src/devices/rebadge/soomfon-cn001.ts
 @@ -0,0 +1,31 @@
@@ -324,7 +324,7 @@ index 0000000..9863a1f
 +  usbVendorId: 0x1500,
 +  usbProductIds: [0x3003],
 +  widgetDisplays: [
-+    { wireId: 16, label: 'Top', image: SIDE_IMAGE, standalone: true },
++    { wireId: 16, label: 'Top', image: { ...SIDE_IMAGE, width: 200 }, standalone: true },
 +    { wireId: 17, label: 'Middle', image: SIDE_IMAGE, standalone: true },
 +    { wireId: 18, label: 'Bottom', image: SIDE_IMAGE, standalone: true },
 +  ],
