@@ -1,0 +1,315 @@
+diff --git a/docs-site/src/data/devices.generated.json b/docs-site/src/data/devices.generated.json
+index 6c46e07..d7a71bd 100644
+--- a/docs-site/src/data/devices.generated.json
++++ b/docs-site/src/data/devices.generated.json
+@@ -2342,6 +2342,63 @@
+           "packetSizeCandidates": "—"
+         }
+       }
++    },
++    {
++      "id": "soomfon-cn001",
++      "name": "Soomfon Stream Controller XF-CN001",
++      "family": "mirabox-v3",
++      "tested": false,
++      "testedLabel": "— untested",
++      "cells": {
++        "identity": {
++          "name": "Soomfon Stream Controller XF-CN001",
++          "id": "soomfon-cn001",
++          "vendor": "soomfon",
++          "protocol": "mirabox-cora",
++          "vid": "0x1500",
++          "pids": "0x3003",
++          "usagePage": "0xffa0",
++          "usage": "1",
++          "keyCount": "15",
++          "columns": "5",
++          "rows": "3",
++          "keyWidth": "95",
++          "keyHeight": "95"
++        },
++        "image": {
++          "name": "Soomfon Stream Controller XF-CN001",
++          "format": "jpeg",
++          "width": "95",
++          "height": "95",
++          "rotate": "90°",
++          "flipH": "no",
++          "flipV": "no",
++          "colorMode": "rgb",
++          "crop": "—",
++          "resizeMode": "—",
++          "padFill": "—",
++          "resizeFilter": "lanczos3",
++          "sharpen": "0.6",
++          "blur": "—",
++          "maxBytes": "10240",
++          "quality": "0.9",
++          "bmpPpm": "—",
++          "transform": "sidecar"
++        },
++        "wire": {
++          "name": "Soomfon Stream Controller XF-CN001",
++          "packetSize": "1024",
++          "inSize": "512",
++          "heartbeatMs": "8000",
++          "synthesizeKeyUp": "no",
++          "sendStpAfterImage": "yes",
++          "reportId": "—",
++          "chunkPadByte": "—",
++          "chunkDelayMs": "—",
++          "sharedSerial": "—",
++          "packetSizeCandidates": "—"
++        }
++      }
+     }
+   ],
+   "homepageOrder": [
+@@ -2524,6 +2581,11 @@
+       "id": "uphere-293v3",
+       "name": "upHere 293V3",
+       "tested": false
++    },
++    {
++      "id": "soomfon-cn001",
++      "name": "Soomfon Stream Controller XF-CN001",
++      "tested": false
+     }
+   ]
+ }
+diff --git a/docs-site/static/img/devices/soomfon-cn001.svg b/docs-site/static/img/devices/soomfon-cn001.svg
+new file mode 100644
+index 0000000..5257ada
+--- /dev/null
++++ b/docs-site/static/img/devices/soomfon-cn001.svg
+@@ -0,0 +1,47 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 482 340" width="482" height="340" role="img" aria-label="Soomfon Stream Controller XF-CN001 — 5×3 key stream deck">
++  <title>Soomfon Stream Controller XF-CN001</title>
++  <defs>
++    <linearGradient id="bodysoomfoncn001" x1="0" y1="0" x2="0" y2="1">
++      <stop offset="0" stop-color="#3a3d45"/>
++      <stop offset="1" stop-color="#25272d"/>
++    </linearGradient>
++    <linearGradient id="idlesoomfoncn001" x1="0" y1="0" x2="0" y2="1">
++      <stop offset="0" stop-color="#1e2027"/>
++      <stop offset="1" stop-color="#0e0f13"/>
++    </linearGradient>
++    <linearGradient id="glosssoomfoncn001" x1="0" y1="0" x2="0" y2="1">
++      <stop offset="0" stop-color="#ffffff" stop-opacity="0.14"/>
++      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.02"/>
++      <stop offset="1" stop-color="#000000" stop-opacity="0.18"/>
++    </linearGradient>
++    <linearGradient id="knobsoomfoncn001" x1="0" y1="0" x2="0" y2="1">
++      <stop offset="0" stop-color="#3a3d45"/>
++      <stop offset="1" stop-color="#14161a"/>
++    </linearGradient>
++    <filter id="shadowsoomfoncn001" x="-20%" y="-20%" width="140%" height="150%">
++      <feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="#000000" flood-opacity="0.35"/>
++    </filter>
++  </defs>
++
++  <!-- stand -->
++  <path d="M 113.2 38 H 368.8 L 402.88 325 H 79.12 Z" fill="#14161a" opacity="0.85"/>
++
++  <!-- chassis -->
++  <g filter="url(#shadowsoomfoncn001)">
++    <rect x="28" y="28" width="426" height="284" rx="14" fill="url(#bodysoomfoncn001)"/>
++    <rect x="28.5" y="28.5" width="425" height="283" rx="13.5" fill="none" stroke="#ffffff" stroke-opacity="0.10"/>
++  </g>
++  
++
++  <!-- key panel recess -->
++  <rect x="45" y="61" width="392" height="234" rx="14" fill="#000000" opacity="0.22"/>
++
++  <!-- keys -->
++  <g><g transform="translate(52,68)"><rect width="62" height="62" rx="9" fill="#14161a"/><rect x="1" y="1" width="60" height="60" rx="8" fill="url(#idlesoomfoncn001)"/><rect x="1" y="1" width="60" height="60" rx="8" fill="url(#glosssoomfoncn001)"/><rect x="1.5" y="1.5" width="59" height="59" rx="7.5" fill="none" stroke="#ffffff" stroke-opacity="0.07"/></g><g transform="translate(131,68)"><rect width="62" height="62" rx="9" fill="#14161a"/><rect x="1" y="1" width="60" height="60" rx="8" fill="url(#idlesoomfoncn001)"/><rect x="1" y="1" width="60" height="60" rx="8" fill="url(#glosssoomfoncn001)"/><rect x="1.5" y="1.5" width="59" height="59" rx="7.5" fill="none" stroke="#ffffff" stroke-opacity="0.07"/></g><g transform="translate(210,68)"><rect width="62" height="62" rx="9" fill="#14161a"/><rect x="1" y="1" width="60" height="60" rx="8" fill="url(#idlesoomfoncn001)"/><rect x="1" y="1" width="60" height="60" rx="8" fill="url(#glosssoomfoncn001)"/><rect x="1.5" y="1.5" width="59" height="59" rx="7.5" fill="none" stroke="#ffffff" stroke-opacity="0.07"/></g><g transform="translate(289,68)"><rect width="62" height="62" rx="9" fill="#14161a"/><rect x="1" y="1" width="60" height="60" rx="8" fill="url(#idlesoomfoncn001)"/><rect x="1" y="1" width="60" height="60" rx="8" fill="url(#glosssoomfoncn001)"/><rect x="1.5" y="1.5" width="59" height="59" rx="7.5" fill="none" stroke="#ffffff" stroke-opacity="0.07"/></g><g transform="translate(368,68)"><rect width="62" height="62" rx="9" fill="#14161a"/><rect x="1" y="1" width="60" height="60" rx="8" fill="url(#idlesoomfoncn001)"/><rect x="1" y="1" width="60" height="60" rx="8" fill="#868e96" opacity="0.79"/><rect x="1" y="1" width="60" height="60" rx="8" fill="url(#glosssoomfoncn001)"/><rect x="1.5" y="1.5" width="59" height="59" rx="7.5" fill="none" stroke="#ffffff" stroke-opacity="0.07"/></g><g transform="translate(52,147)"><rect width="62" height="62" rx="9" fill="#14161a"/><rect x="1" y="1" width="60" height="60" rx="8" fill="url(#idlesoomfoncn001)"/><rect x="1" y="1" width="60" height="60" rx="8" fill="url(#glosssoomfoncn001)"/><rect x="1.5" y="1.5" width="59" height="59" rx="7.5" fill="none" stroke="#ffffff" stroke-opacity="0.07"/></g><g transform="translate(131,147)"><rect width="62" height="62" rx="9" fill="#14161a"/><rect x="1" y="1" width="60" height="60" rx="8" fill="url(#idlesoomfoncn001)"/><rect x="1" y="1" width="60" height="60" rx="8" fill="url(#glosssoomfoncn001)"/><rect x="1.5" y="1.5" width="59" height="59" rx="7.5" fill="none" stroke="#ffffff" stroke-opacity="0.07"/></g><g transform="translate(210,147)"><rect width="62" height="62" rx="9" fill="#14161a"/><rect x="1" y="1" width="60" height="60" rx="8" fill="url(#idlesoomfoncn001)"/><rect x="1" y="1" width="60" height="60" rx="8" fill="#868e96" opacity="0.88"/><rect x="1" y="1" width="60" height="60" rx="8" fill="url(#glosssoomfoncn001)"/><rect x="1.5" y="1.5" width="59" height="59" rx="7.5" fill="none" stroke="#ffffff" stroke-opacity="0.07"/></g><g transform="translate(289,147)"><rect width="62" height="62" rx="9" fill="#14161a"/><rect x="1" y="1" width="60" height="60" rx="8" fill="url(#idlesoomfoncn001)"/><rect x="1" y="1" width="60" height="60" rx="8" fill="url(#glosssoomfoncn001)"/><rect x="1.5" y="1.5" width="59" height="59" rx="7.5" fill="none" stroke="#ffffff" stroke-opacity="0.07"/></g><g transform="translate(368,147)"><rect width="62" height="62" rx="9" fill="#14161a"/><rect x="1" y="1" width="60" height="60" rx="8" fill="url(#idlesoomfoncn001)"/><rect x="1" y="1" width="60" height="60" rx="8" fill="url(#glosssoomfoncn001)"/><rect x="1.5" y="1.5" width="59" height="59" rx="7.5" fill="none" stroke="#ffffff" stroke-opacity="0.07"/></g><g transform="translate(52,226)"><rect width="62" height="62" rx="9" fill="#14161a"/><rect x="1" y="1" width="60" height="60" rx="8" fill="url(#idlesoomfoncn001)"/><rect x="1" y="1" width="60" height="60" rx="8" fill="url(#glosssoomfoncn001)"/><rect x="1.5" y="1.5" width="59" height="59" rx="7.5" fill="none" stroke="#ffffff" stroke-opacity="0.07"/></g><g transform="translate(131,226)"><rect width="62" height="62" rx="9" fill="#14161a"/><rect x="1" y="1" width="60" height="60" rx="8" fill="url(#idlesoomfoncn001)"/><rect x="1" y="1" width="60" height="60" rx="8" fill="#868e96" opacity="0.78"/><rect x="1" y="1" width="60" height="60" rx="8" fill="url(#glosssoomfoncn001)"/><rect x="1.5" y="1.5" width="59" height="59" rx="7.5" fill="none" stroke="#ffffff" stroke-opacity="0.07"/></g><g transform="translate(210,226)"><rect width="62" height="62" rx="9" fill="#14161a"/><rect x="1" y="1" width="60" height="60" rx="8" fill="url(#idlesoomfoncn001)"/><rect x="1" y="1" width="60" height="60" rx="8" fill="#868e96" opacity="0.87"/><rect x="1" y="1" width="60" height="60" rx="8" fill="url(#glosssoomfoncn001)"/><rect x="1.5" y="1.5" width="59" height="59" rx="7.5" fill="none" stroke="#ffffff" stroke-opacity="0.07"/></g><g transform="translate(289,226)"><rect width="62" height="62" rx="9" fill="#14161a"/><rect x="1" y="1" width="60" height="60" rx="8" fill="url(#idlesoomfoncn001)"/><rect x="1" y="1" width="60" height="60" rx="8" fill="url(#glosssoomfoncn001)"/><rect x="1.5" y="1.5" width="59" height="59" rx="7.5" fill="none" stroke="#ffffff" stroke-opacity="0.07"/></g><g transform="translate(368,226)"><rect width="62" height="62" rx="9" fill="#14161a"/><rect x="1" y="1" width="60" height="60" rx="8" fill="url(#idlesoomfoncn001)"/><rect x="1" y="1" width="60" height="60" rx="8" fill="url(#glosssoomfoncn001)"/><rect x="1.5" y="1.5" width="59" height="59" rx="7.5" fill="none" stroke="#ffffff" stroke-opacity="0.07"/></g></g>
++  
++  
++
++  <!-- wordmark + grid caption -->
++  <text x="241" y="53" text-anchor="middle" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="2.4" fill="#9aa0ad">SOOMFON</text>
++  <text x="430" y="53" text-anchor="end" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#9aa0ad" opacity="0.7">5×3</text>
++</svg>
+diff --git a/docs/device-specs.mdx b/docs/device-specs.mdx
+index 93abde0..2350876 100644
+--- a/docs/device-specs.mdx
++++ b/docs/device-specs.mdx
+@@ -3842,3 +3842,78 @@ capabilities: {
+ ```
+ 
+ **Derived from:** 4ndv/opendeck-akp03 src/mappings.rs, src/inputs.rs, src/device.rs (facts only)
++
++### Soomfon Stream Controller XF-CN001 \{#soomfon-cn001}
++
++`soomfon-cn001` · `mirabox-cora` · — untested · [compare entry](./devices.mdx#soomfon-cn001)
++
++```text
++mk2 index → wire image id  (5×3, row-major)
++
++   0   1   2   3   4      13  10   7   4   1
++   5   6   7   8   9      14  11   8   5   2
++  10  11  12  13  14      15  12   9   6   3
++```
++
++```js
++keyMap: {
++  "coraToWireImage": [
++    13,
++    10,
++    7,
++    4,
++    1,
++    14,
++    11,
++    8,
++    5,
++    2,
++    15,
++    12,
++    9,
++    6,
++    3
++  ],
++  "wireInputToCora": [
++    -1,
++    4,
++    9,
++    14,
++    3,
++    8,
++    13,
++    2,
++    7,
++    12,
++    1,
++    6,
++    11,
++    0,
++    5,
++    10
++  ]
++}
++cora: {
++  "productId": 0x00a5,
++  "advertiseAs": "mk2",
++  "usePhysicalIdentity": false
++}
++splash: {
++  "transformOverride": {
++    "rotate": 180
++  }
++}
++capabilities: {
++  "batchImageTransfers": {
++    "configured": null,
++    "effective": false
++  },
++  "widgetDisplays": [],
++  "touchStripDisplay": null,
++  "extraKeyInputs": null,
++  "emulations": [],
++  "defaultAdvertiseAs": "mk2"
++}
++```
++
++**Derived from:** opendeck-akp153
+diff --git a/docs/devices.mdx b/docs/devices.mdx
+index a4521a5..e1bb4c6 100644
+--- a/docs/devices.mdx
++++ b/docs/devices.mdx
+@@ -49,6 +49,7 @@ The 293V3 board and its rebadges: 1024-byte CRT packets (512 on the D6 rev. 1 an
+ | [Mirabox K1 Pro (0x5548)](#mirabox-k1pro-5548) | mirabox | `0x5548:0x1025` | 6 (3×2) | 64×64 | JPEG | — | — untested |
+ | [upHere 293V3](#uphere-293v3) | uphere | `0x1200:0x2012` | 15 (5×3) | 112×112 | JPEG | — | — untested |
+ | [Mirabox 293 (gen 1)](#mirabox-293-gen1) | mirabox | `0x5500:0x1001` | 15 (5×3) | 100×100 | JPEG | — | ✓ tested (Windows) |
++| [Soomfon Stream Controller XF-CN001](#soomfon-cn001) | soomfon | `0x1500:0x3003` | 15 (5×3) | 95×95 | JPEG | — | — untested |
+ 
+ </div>
+ 
+@@ -777,3 +778,19 @@ Mirabox N3 (VID 0x6603, PID 0x1003): six 64×64 LCD keys, three plain buttons an
+ - Only PID 0x1003 is registered. In opendeck-akp03 the 6602:1000 and 6602:1002 N3 variants use protocol 2 (60×60 keys); 6603:1002 is protocol 3 like this one but has no owner report yet.
+ 
+ [Full spec →](./device-specs.mdx#mirabox-n3)
++
++### Soomfon Stream Controller XF-CN001 \{#soomfon-cn001}
++
++Soomfon XF-CN001, 15 keys. Untested on hardware with DeckBridge.
++
++|  |  |
++|---|---|
++| **USB** | `0x1500`:`0x3003` |
++| **Keys** | 15 (5×3) |
++| **Panel** | 95×95 JPEG |
++| **Protocol** | `mirabox-cora` |
++| **Tested** | — untested |
++
++- Geometry and key map copied from ajazz-akp153e-rev2.
++
++[Full spec →](./device-specs.mdx#soomfon-cn001)
+diff --git a/src/scripts/packaging/linux/99-deckbridge.rules b/src/scripts/packaging/linux/99-deckbridge.rules
+index 01ee9b4..6334ba7 100644
+--- a/src/scripts/packaging/linux/99-deckbridge.rules
++++ b/src/scripts/packaging/linux/99-deckbridge.rules
+@@ -129,3 +129,6 @@ KERNEL=="hidraw*", ATTRS{idVendor}=="5500", ATTRS{idProduct}=="1001", TAG+="uacc
+ 
+ # Mirabox N3 (vendor 0x6603)
+ KERNEL=="hidraw*", ATTRS{idVendor}=="6603", ATTRS{idProduct}=="1003", TAG+="uaccess", MODE="0660", GROUP="plugdev"
++
++# Soomfon Stream Controller XF-CN001 (vendor 0x1500)
++KERNEL=="hidraw*", ATTRS{idVendor}=="1500", ATTRS{idProduct}=="3003", TAG+="uaccess", MODE="0660", GROUP="plugdev"
+diff --git a/src/ts/src/devices/device-notes.json b/src/ts/src/devices/device-notes.json
+index 7d3ea85..cd43c08 100644
+--- a/src/ts/src/devices/device-notes.json
++++ b/src/ts/src/devices/device-notes.json
+@@ -150,6 +150,11 @@
+         "ambiso/opendeck-akp05 CHANGELOG.md v0.9.3"
+       ]
+     },
++    "soomfon-cn001": {
++      "summary": "Soomfon XF-CN001, 15 keys. Untested on hardware with DeckBridge.",
++      "quirks": ["Geometry and key map copied from ajazz-akp153e-rev2."],
++      "sources": ["opendeck-akp153"]
++    },
+     "ajazz-akp153e-rev2": {
+       "tested": { "status": true, "platform": "Windows", "date": "2026-09-15" },
+       "summary": "The Mirabox 293V3 protocol behind VID 0x0300, with hardware-confirmed 95×95 key images and AKP153E-specific input/image mapping.",
+diff --git a/src/ts/src/devices/rebadge/soomfon-cn001.ts b/src/ts/src/devices/rebadge/soomfon-cn001.ts
+new file mode 100644
+index 0000000..cbfd190
+--- /dev/null
++++ b/src/ts/src/devices/rebadge/soomfon-cn001.ts
+@@ -0,0 +1,14 @@
++import type { DeviceModel } from '../driver.js';
++import { AJAZZ_AKP153E_REV2_MODEL } from '../ajazz/akp153-rev2.js';
++
++/** Soomfon Stream Controller XF-CN001 (`0x1500:0x3003`). opendeck-akp153 drives it with the
++ * same v3 protocol as the AKP153E rev. 2, whose geometry and key map are reused here.
++ * Not yet verified on hardware with DeckBridge. */
++export const SOOMFON_CN001_MODEL: DeviceModel = {
++  ...AJAZZ_AKP153E_REV2_MODEL,
++  id: 'soomfon-cn001',
++  name: 'Soomfon Stream Controller XF-CN001',
++  vendor: 'soomfon',
++  usbVendorId: 0x1500,
++  usbProductIds: [0x3003],
++};
+diff --git a/src/ts/src/devices/registry.ts b/src/ts/src/devices/registry.ts
+index fb44c63..d0d556a 100644
+--- a/src/ts/src/devices/registry.ts
++++ b/src/ts/src/devices/registry.ts
+@@ -20,6 +20,7 @@ import {
+   AJAZZ_AKP153R_REV2_MODEL,
+   MARS_MSD_ONE_REV2_MODEL,
+ } from './ajazz/akp153-rev2.js';
++import { SOOMFON_CN001_MODEL } from './rebadge/soomfon-cn001.js';
+ 
+ // Probe order: Elgato first (priority over Mirabox), then 293V3 before 293S. Everything
+ // after that has a unique VID/PID pair, so its position is cosmetic — the one near-clash,
+@@ -44,6 +45,7 @@ export const DEVICE_MODELS: DeviceModel[] = [
+   UPHERE_293V3_MODEL,
+   MIRABOX_293_GEN1_MODEL,
+   MIRABOX_N3_MODEL,
++  SOOMFON_CN001_MODEL,
+ ];
+ 
+ /** Fallback model used when nothing is connected / before a real device is probed. */
