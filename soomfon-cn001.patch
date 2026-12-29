@@ -311,7 +311,7 @@ index 0000000..9863a1f
 +/** Side strip: three display-only zones. Size from opendeck-akp153, rotation from MSD-ONE rev. 2. */
 +const SIDE_IMAGE: DeviceImageSpec = {
 +  ...AJAZZ_AKP153E_REV2_MODEL.image,
-+  width: 132, // experiment: runs vertically on the strip, to close the gaps
++  width: 160, // experiment: runs vertically on the strip, to close the gaps
 +  height: 82,
 +  rotate: 270,
 +};
