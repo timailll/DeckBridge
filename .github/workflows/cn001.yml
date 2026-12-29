@@ -25,7 +25,9 @@ jobs:
       - run: mise run tjs-setup
       - run: mise run compile
       - run: node src/scripts/package.mjs
+      - name: Unpack so the download is a single zip
+        run: Expand-Archive -Path dist/*.zip -DestinationPath out
       - uses: actions/upload-artifact@v7
         with:
           name: deckbridge-cn001-windows
-          path: dist/*.zip
+          path: out/
