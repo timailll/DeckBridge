@@ -132,10 +132,10 @@ index 0000000..5257ada
 +  <text x="430" y="53" text-anchor="end" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#9aa0ad" opacity="0.7">5×3</text>
 +</svg>
 diff --git a/docs/device-specs.mdx b/docs/device-specs.mdx
-index 93abde0..2350876 100644
+index 93abde0..2a3cffa 100644
 --- a/docs/device-specs.mdx
 +++ b/docs/device-specs.mdx
-@@ -3842,3 +3842,78 @@ capabilities: {
+@@ -3842,3 +3842,101 @@ capabilities: {
  ```
  
  **Derived from:** 4ndv/opendeck-akp03 src/mappings.rs, src/inputs.rs, src/device.rs (facts only)
@@ -150,6 +150,8 @@ index 93abde0..2350876 100644
 +   0   1   2   3   4      13  10   7   4   1
 +   5   6   7   8   9      14  11   8   5   2
 +  10  11  12  13  14      15  12   9   6   3
++
++  extra keys (outside the CORA grid): 16, 17, 18
 +```
 +
 +```js
@@ -188,6 +190,11 @@ index 93abde0..2350876 100644
 +    0,
 +    5,
 +    10
++  ],
++  "extraKeys": [
++    16,
++    17,
++    18
 +  ]
 +}
 +cora: {
@@ -205,7 +212,23 @@ index 93abde0..2350876 100644
 +    "configured": null,
 +    "effective": false
 +  },
-+  "widgetDisplays": [],
++  "widgetDisplays": [
++    {
++      "wireId": 16,
++      "size": "82×82",
++      "label": "Top"
++    },
++    {
++      "wireId": 17,
++      "size": "82×82",
++      "label": "Middle"
++    },
++    {
++      "wireId": 18,
++      "size": "82×82",
++      "label": "Bottom"
++    }
++  ],
 +  "touchStripDisplay": null,
 +  "extraKeyInputs": null,
 +  "emulations": [],
@@ -215,14 +238,14 @@ index 93abde0..2350876 100644
 +
 +**Derived from:** opendeck-akp153
 diff --git a/docs/devices.mdx b/docs/devices.mdx
-index a4521a5..e1bb4c6 100644
+index a4521a5..c6d51dd 100644
 --- a/docs/devices.mdx
 +++ b/docs/devices.mdx
 @@ -49,6 +49,7 @@ The 293V3 board and its rebadges: 1024-byte CRT packets (512 on the D6 rev. 1 an
  | [Mirabox K1 Pro (0x5548)](#mirabox-k1pro-5548) | mirabox | `0x5548:0x1025` | 6 (3×2) | 64×64 | JPEG | — | — untested |
  | [upHere 293V3](#uphere-293v3) | uphere | `0x1200:0x2012` | 15 (5×3) | 112×112 | JPEG | — | — untested |
  | [Mirabox 293 (gen 1)](#mirabox-293-gen1) | mirabox | `0x5500:0x1001` | 15 (5×3) | 100×100 | JPEG | — | ✓ tested (Windows) |
-+| [Soomfon Stream Controller XF-CN001](#soomfon-cn001) | soomfon | `0x1500:0x3003` | 15 (5×3) | 95×95 | JPEG | — | — untested |
++| [Soomfon Stream Controller XF-CN001](#soomfon-cn001) | soomfon | `0x1500:0x3003` | 15 (5×3) | 95×95 | JPEG | 3 | — untested |
  
  </div>
  
@@ -238,7 +261,7 @@ index a4521a5..e1bb4c6 100644
 +|  |  |
 +|---|---|
 +| **USB** | `0x1500`:`0x3003` |
-+| **Keys** | 15 (5×3) |
++| **Keys** | 15 (5×3) + 3 extra |
 +| **Panel** | 95×95 JPEG |
 +| **Protocol** | `mirabox-cora` |
 +| **Tested** | — untested |
@@ -275,16 +298,24 @@ index 7d3ea85..cd43c08 100644
        "summary": "The Mirabox 293V3 protocol behind VID 0x0300, with hardware-confirmed 95×95 key images and AKP153E-specific input/image mapping.",
 diff --git a/src/ts/src/devices/rebadge/soomfon-cn001.ts b/src/ts/src/devices/rebadge/soomfon-cn001.ts
 new file mode 100644
-index 0000000..cbfd190
+index 0000000..0172ec3
 --- /dev/null
 +++ b/src/ts/src/devices/rebadge/soomfon-cn001.ts
-@@ -0,0 +1,14 @@
-+import type { DeviceModel } from '../driver.js';
+@@ -0,0 +1,31 @@
++import type { DeviceImageSpec, DeviceModel } from '../driver.js';
 +import { AJAZZ_AKP153E_REV2_MODEL } from '../ajazz/akp153-rev2.js';
 +
 +/** Soomfon Stream Controller XF-CN001 (`0x1500:0x3003`). opendeck-akp153 drives it with the
 + * same v3 protocol as the AKP153E rev. 2, whose geometry and key map are reused here.
 + * Not yet verified on hardware with DeckBridge. */
++/** Side strip: three display-only zones. Size from opendeck-akp153, rotation from MSD-ONE rev. 2. */
++const SIDE_IMAGE: DeviceImageSpec = {
++  ...AJAZZ_AKP153E_REV2_MODEL.image,
++  width: 82,
++  height: 82,
++  rotate: 270,
++};
++
 +export const SOOMFON_CN001_MODEL: DeviceModel = {
 +  ...AJAZZ_AKP153E_REV2_MODEL,
 +  id: 'soomfon-cn001',
@@ -292,6 +323,15 @@ index 0000000..cbfd190
 +  vendor: 'soomfon',
 +  usbVendorId: 0x1500,
 +  usbProductIds: [0x3003],
++  widgetDisplays: [
++    { wireId: 16, label: 'Top', image: SIDE_IMAGE, standalone: true },
++    { wireId: 17, label: 'Middle', image: SIDE_IMAGE, standalone: true },
++    { wireId: 18, label: 'Bottom', image: SIDE_IMAGE, standalone: true },
++  ],
++  keyMap: {
++    ...AJAZZ_AKP153E_REV2_MODEL.keyMap,
++    extraKeys: [16, 17, 18],
++  },
 +};
 diff --git a/src/ts/src/devices/registry.ts b/src/ts/src/devices/registry.ts
 index fb44c63..d0d556a 100644
